@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+
+
+body {
+  background-color: #141414;
+  color: white;
+  font-family: 'Inter', sans-serif;
+  overflow: hidden;
+  user-select: none;
+  margin: 0;
+}
+
+
+.drag-region {
+  -webkit-app-region: drag;
+}
+
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+input[type='range']::-webkit-slider-runnable-track {
+  background: #181818;
+  height: 4px;
+  border-radius: 2px;
+}
+
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 16px;
+  width: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  cursor: pointer;
+  margin-top: -6px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.5);
+  transition: all 0.2s ease;
+}
+
+input[type='range']::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  background: #344cd6;
+}
+
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0c0c0c;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #252525;
+  border-radius: 10px;
+  border: 2px solid #0c0c0c;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #344cd6;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+.animate-shake {
+  animation: shake 0.2s ease-in-out 0s 2;
+}
+
+/* Ползунок  */
+.custom-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  height: 24px;
+}
+
+/* Дорожка */
+.custom-range::-webkit-slider-runnable-track {
+  background: rgba(255, 255, 255, 0.05);
+  height: 4px;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+/* Эффект при наведении */
+.custom-range:hover::-webkit-slider-runnable-track {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Ползунок */
+.custom-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 16px;
+  width: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 3px solid #344cd6;
+  margin-top: -6px;
+  box-shadow: 0 0 10px rgba(52, 76, 214, 0.4);
+  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.custom-range::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  background: #344cd6;
+  border-color: #ffffff;
+}
+
+.custom-range:active::-webkit-slider-thumb {
+  transform: scale(0.9);
+  background: #ffffff;
+}
