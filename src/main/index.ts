@@ -1,6 +1,5 @@
 import { app, BrowserWindow, ipcMain, dialog } from 'electron'
 import { join } from 'path'
-import { electronApp, is } from '@electron-toolkit/utils'
 import icon from '../../resources/icon.png?asset'
 import { initDB, dbInterface, createEmergencyBackup, getDatabasePath } from './db'
 import { EncryptionManager } from './encryption'
@@ -65,7 +64,7 @@ function createWindow(): void {
   })
   mainWindow.maximize();
   mainWindow.on('ready-to-show', () => mainWindow.show());
-  if (is.dev && process.env['ELECTRON_RENDERER_URL']) {
+  if (!app.isPackaged && process.env['ELECTRON_RENDERER_URL']) {
     mainWindow.loadURL(process.env['ELECTRON_RENDERER_URL'])
   } else {
     mainWindow.loadFile(join(__dirname, '../renderer/index.html'))
@@ -308,7 +307,7 @@ ipcMain.on('window-minimize', () => BrowserWindow.getFocusedWindow()?.minimize()
 app.whenReady().then(async () => {
   await initDB();
   cleanupEmptyDeletedFolders();
-  electronApp.setAppUserModelId('com.yapass.app')
+  app.setAppUserModelId('com.yapass.app')
   createWindow()
 });
 
